@@ -1,25 +1,26 @@
 # Multithreaded Prime Analyzer
 
-A C++ application that analyzes prime numbers using multithreading and recursive algorithms. The project compares different thread configurations and measures execution performance while processing a large dataset.
+A Linux-based C++ project that performs CPU-intensive prime number analysis using multithreading and recursive algorithms. The project evaluates CPU utilization and execution performance using Linux profiling tools such as gprof and Valgrind.
 
 ## Overview
 
-This project reads a matrix of numbers from a text file and identifies prime numbers using different implementations. It includes multiple multithreaded versions, a recursive implementation, and performance analysis using profiling tools.
+This project was developed as part of an Operating Systems course to explore multithreading, CPU utilization, and performance analysis in Linux. The application processes a large dataset of integers, identifies prime numbers using different implementations, and compares execution performance under various thread configurations.
 
 ## Features
 
-- Prime number detection
-- Multithreaded processing
-- Recursive prime checking
-- Matrix generation
-- Performance measurement
-- Execution time comparison
-- gprof profiling reports
-- Valgrind analysis report
+- CPU-intensive prime number analysis
+- Multithreaded implementations (3, 5, and 8 threads)
+- Recursive prime number checking
+- Matrix generation for testing
+- Execution time measurement
+- CPU utilization analysis
+- Performance profiling with gprof
+- Memory analysis with Valgrind
 
 ## Technologies
 
 - C++
+- Linux
 - STL (Standard Template Library)
 - Multithreading (`std::thread`)
 - Mutex (`std::mutex`)
@@ -27,50 +28,45 @@ This project reads a matrix of numbers from a text file and identifies prime num
 - gprof
 - Valgrind
 
-## Project Structure
-
-```text
-Multithreaded-Prime-Analyzer/
-├── prime_analyzer_3_threads.cpp
-├── prime_analyzer_5_threads.cpp
-├── prime_analyzer_8_threads.cpp
-├── recursive_prime_analyzer.cpp
-├── generate_matrix.cpp
-├── gprof_3_threads.txt
-├── gprof_5_threads.txt
-├── gprof_8_threads.txt
-├── valgrind_8_threads.txt
-├── matrix.txt
-└── README.md
-```
-
 ## How It Works
 
 1. Generate or load a matrix of integers.
-2. Divide the dataset among multiple threads.
-3. Check each number for primality.
+2. Split the dataset across multiple threads.
+3. Perform prime number detection.
 4. Collect all prime numbers.
-5. Calculate execution time.
-6. Compare different implementations using profiling reports.
+5. Measure execution time.
+6. Analyze CPU performance using gprof.
+7. Evaluate memory usage with Valgrind.
 
 ## Build
 
-Compile with:
+Compile one of the implementations using g++:
 
 ```bash
 g++ prime_analyzer_8_threads.cpp -o prime_analyzer -pthread
 ```
 
-Run:
+Run the application:
 
 ```bash
 ./prime_analyzer
 ```
 
+## Performance Analysis
+
+The project was executed in a Linux environment to evaluate CPU-intensive workloads.
+
+Profiling tools used:
+
+- **gprof** – Function-level performance profiling
+- **Valgrind** – Memory usage and execution analysis
+
+The application was designed to maximize CPU utilization through multithreading while comparing different thread configurations.
+
 ## Purpose
 
-This project was developed to explore multithreading, recursive algorithms, synchronization using mutexes, and performance optimization techniques in C++.
+The primary objective of this project is to study multithreading, synchronization, CPU utilization, and performance optimization techniques in Linux using C++.
 
 ## License
 
-This project is intended for educational purposes.
+This project was developed for educational purposes.
